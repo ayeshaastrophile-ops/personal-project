@@ -43,7 +43,6 @@ const ProductPage = () => {
             });
             setOrderSuccess(true);
             setTimeout(() => setOrderSuccess(false), 5000);
-            // Optionally clear form
             setFormData({ customer_name: '', customer_email: '', customer_address: '' });
         } catch (err) {
             alert('Failed to place order: ' + err.message);
@@ -67,6 +66,17 @@ const ProductPage = () => {
                     <h1>{product.name}</h1>
                     <p className="price-tag">${product.price.toFixed(2)}</p>
                     <p className="description">{product.description}</p>
+
+                    <div className="aircraft-details">
+                        <h3>Aircraft Details</h3>
+                        <ul>
+                            <li><strong>Country:</strong> {product.country}</li>
+                            <li><strong>Year:</strong> {product.year}</li>
+                            <li><strong>Length:</strong> {product.length} m</li>
+                            <li><strong>Width:</strong> {product.width} m</li>
+                            <li><strong>Wing Span:</strong> {product.wing_span} m</li>
+                        </ul>
+                    </div>
 
                     <div className="order-section">
                         <h2>Order Now</h2>
